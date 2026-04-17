@@ -1,0 +1,30 @@
+{% if spot.images %}
+  <section class="spot-gallery row g-3">
+    {% for image in spot.images %}
+      <div class="col-12 {% if loop.first %}col-lg-8{% else %}col-sm-6 col-lg-4{% endif %}">
+        <figure class="detail-figure mb-0">
+          <img
+            src="{{ url_for('uploaded_file', filename=image.storage_key) }}"
+            alt="{{ image.alt_text }}"
+            class="w-100 detail-image {% if loop.first %}detail-image-primary{% endif %}"
+          >
+          {% if image.caption %}
+            <figcaption class="detail-image-caption">{{ image.caption }}</figcaption>
+          {% endif %}
+          {% if image.source_url or image.license_url %}
+            <div class="image-credit-links">
+              {% if image.source_url %}
+                <a href="{{ image.source_url }}" target="_blank" rel="noopener noreferrer">Source</a>
+              {% endif %}
+              {% if image.license_url %}
+                <a href="{{ image.license_url }}" target="_blank" rel="noopener noreferrer">License</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </figure>
+      </div>
+    {% endfor %}
+  </section>
+{% else %}
+  <div class="detail-placeholder">画像はまだ登録されていません。</div>
+{% endif %}

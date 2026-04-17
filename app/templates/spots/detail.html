@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ spot.title }} | 福岡市の観光スポット{% endblock %}
+
+{% block content %}
+  <section class="py-4">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Home</a></li>
+          <li class="breadcrumb-item"><a href="{{ url_for('spots.index') }}">Spots</a></li>
+          <li class="breadcrumb-item active" aria-current="page">{{ spot.title }}</li>
+        </ol>
+      </nav>
+
+      <div class="detail-header mb-4">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge chip chip-area">{{ spot.area.name }}</span>
+          <span class="badge chip chip-category">{{ spot.category.name }}</span>
+          {% if current_user %}
+            <span class="badge chip chip-status">{{ spot.publication_status }}</span>
+          {% endif %}
+        </div>
+        <h1 class="h2 mb-2">{{ spot.title }}</h1>
+        <p class="lead text-muted mb-0">{{ spot.summary }}</p>
+      </div>
+
+      {% include "partials/_spot_gallery.html" %}
+
+      <div class="row g-4 mt-1">
+        <div class="col-12 col-lg-7">
+          <section class="detail-panel">
+            <h2 class="h4 mb-3">スポット概要</h2>
+            <p class="mb-0 detail-copy">{{ spot.description }}</p>
+          </section>
+        </div>
+        <div class="col-12 col-lg-5">
+          <section class="detail-panel">
+            <h2 class="h4 mb-3">基本情報</h2>
+            <dl class="detail-meta mb-0">
+              <div>
+                <dt>住所</dt>
+                <dd>{{ spot.address }}</dd>
+              </div>
+              <div>
+                <dt>エリア</dt>
+                <dd>{{ spot.area.name }}</dd>
+              </div>
+              <div>
+                <dt>カテゴリ</dt>
+                <dd>{{ spot.category.name }}</dd>
+              </div>
+              {% if spot.business_hours %}
+                <div>
+                  <dt>営業時間</dt>
+                  <dd>{{ spot.business_hours }}</dd>
+                </div>
+              {% endif %}
+              {% if spot.official_url %}
+                <div>
+                  <dt>公式URL</dt>
+                  <dd><a href="{{ spot.official_url }}" target="_blank" rel="noopener noreferrer">{{ spot.official_url }}</a></dd>
+                </div>
+              {% endif %}
+            </dl>
+          </section>
+        </div>
+      </div>
+
+      <section class="mt-4">
+        <div class="section-heading mb-3">
+          <p class="eyebrow mb-1">Map</p>
+          <h2 class="h4 mb-0">地図</h2>
+        </div>
+        {% include "partials/_spot_map.html" %}
+      </section>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% if spot.latitude and spot.longitude %}
+  <div
+    class="map-card"
+    data-map-root="spot-detail-map"
+    data-lat="{{ spot.latitude }}"
+    data-lng="{{ spot.longitude }}"
+    data-title="{{ spot.title }}"
+    data-address="{{ spot.address }}"
+  ></div>
+{% else %}
+  <div class="map-placeholder">地図情報はまだ登録されていません。</div>
+{% endif %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Fukuoka Best Spot{% endblock %}
+
+{% block content %}
+  <section class="py-4">
+    <div class="container">
+      <div class="section-heading mb-4">
+        <p class="eyebrow mb-2">Admin</p>
+        <h1 class="h2 mb-2">{{ page_title }}</h1>
+        <p class="text-muted mb-0">長いフォームでも迷いにくいよう、情報をまとまりごとに整理しています。</p>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" class="spot-form" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <div class="form-section">
+              <h2 class="h5 mb-3">基本情報</h2>
+              <div class="row g-3">
+                <div class="col-12">
+                  {{ form.title.label(class="form-label") }}
+                  {{ form.title(class="form-control") }}
+                  {% for error in form.title.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-12">
+                  {{ form.summary.label(class="form-label") }}
+                  {{ form.summary(class="form-control") }}
+                </div>
+                <div class="col-12">
+                  {{ form.description.label(class="form-label") }}
+                  {{ form.description(class="form-control", rows="6") }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="h5 mb-3">分類</h2>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  {{ form.area_id.label(class="form-label") }}
+                  {{ form.area_id(class="form-select") }}
+                </div>
+                <div class="col-12 col-md-6">
+                  {{ form.category_id.label(class="form-label") }}
+                  {{ form.category_id(class="form-select") }}
+                </div>
+                <div class="col-12 col-md-6">
+                  {{ form.publication_status.label(class="form-label") }}
+                  {{ form.publication_status(class="form-select") }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="h5 mb-3">位置情報</h2>
+              <div class="row g-3">
+                <div class="col-12">
+                  {{ form.address.label(class="form-label") }}
+                  {{ form.address(class="form-control") }}
+                </div>
+                <div class="col-12 col-md-6">
+                  {{ form.latitude.label(class="form-label") }}
+                  {{ form.latitude(class="form-control", step="any", id="latitude") }}
+                </div>
+                <div class="col-12 col-md-6">
+                  {{ form.longitude.label(class="form-label") }}
+                  {{ form.longitude(class="form-control", step="any", id="longitude") }}
+                </div>
+              </div>
+              <div
+                class="map-card mt-3"
+                data-map-root="spot-form-map"
+                data-lat="{{ form.latitude.data or '' }}"
+                data-lng="{{ form.longitude.data or '' }}"
+                data-title="{{ form.title.data or 'プレビュー' }}"
+                data-address="{{ form.address.data or '' }}"
+                data-map-editor="true"
+                data-lat-input="#latitude"
+                data-lng-input="#longitude"
+              ></div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <div class="form-section">
+              <h2 class="h5 mb-3">画像</h2>
+              {{ form.images.label(class="form-label") }}
+              {{ form.images(class="form-control", multiple=true) }}
+              <div class="form-text">複数画像を選択できます。新規アップロード時の代替テキストはスポット名を初期値にします。</div>
+            </div>
+
+            {% if spot and spot.images %}
+              <div class="form-section">
+                <h2 class="h5 mb-3">既存画像</h2>
+                <div class="vstack gap-3">
+                  {% for image in spot.images %}
+                    <article class="existing-image-card">
+                      <img src="{{ url_for('uploaded_file', filename=image.storage_key) }}" alt="{{ image.alt_text }}" class="existing-image-preview">
+                      <div class="mt-2">
+                        <label class="form-label" for="image_alt_{{ image.id }}">代替テキスト</label>
+                        <input
+                          id="image_alt_{{ image.id }}"
+                          name="image_alt_{{ image.id }}"
+                          class="form-control"
+                          value="{{ image.alt_text }}"
+                        >
+                      </div>
+                      <div class="form-check mt-2">
+                        <input class="form-check-input" type="radio" name="primary_image_id" id="primary_image_{{ image.id }}" value="{{ image.id }}" {% if image.is_primary %}checked{% endif %}>
+                        <label class="form-check-label" for="primary_image_{{ image.id }}">メイン画像にする</label>
+                      </div>
+                    </article>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            <div class="form-section">
+              <h2 class="h5 mb-3">外部情報</h2>
+              <div class="row g-3">
+                <div class="col-12">
+                  {{ form.official_url.label(class="form-label") }}
+                  {{ form.official_url(class="form-control", placeholder="https://") }}
+                </div>
+                <div class="col-12">
+                  {{ form.business_hours.label(class="form-label") }}
+                  {{ form.business_hours(class="form-control", placeholder="10:00-21:00") }}
+                </div>
+              </div>
+            </div>
+
+            <div class="sticky-submit d-grid gap-2">
+              {{ form.submit(class="btn btn-primary btn-lg") }}
+              <a href="{{ url_for('admin.spot_index') }}" class="btn btn-outline-secondary">一覧へ戻る</a>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}福岡市の観光スポット{% endblock %}
+
+{% block content %}
+  <section class="hero-section py-5">
+    <div class="container">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <p class="eyebrow mb-2">福岡市の観光スポット</p>
+          <h1 class="display-5 fw-bold mb-3">写真で選べる、福岡市の街歩きガイド。</h1>
+          <p class="lead text-muted mb-4">
+            旅行前の下調べにも、現地でのスマホ検索にも使いやすいように、
+            写真・エリア・カテゴリ・地図を整理して紹介します。
+          </p>
+          <div class="d-flex flex-column flex-sm-row gap-3">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('spots.index') }}">スポットを見る</a>
+            <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('admin.spot_create') }}">スポットを登録</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          {% set hero_image = hero_spot.primary_image if hero_spot else None %}
+          <div
+            class="hero-image-card{% if hero_image %} hero-image-card-photo{% endif %}"
+            {% if hero_image %}style="--hero-image: url('{{ url_for('uploaded_file', filename=hero_image.storage_key) }}');"{% endif %}
+          >
+            <div class="hero-image-copy">
+              <span class="badge chip chip-area mb-2">{{ hero_spot.area.name if hero_spot else "福岡市" }}</span>
+              <h2 class="h4 mb-2">{{ hero_spot.title if hero_spot else "街歩きでも、旅行計画でも。" }}</h2>
+              <p class="mb-0 text-white-50">
+                {{ hero_spot.summary if hero_spot else "写真、住所、地図、カテゴリを一度に確認できます。" }}
+              </p>
+              {% if hero_image and (hero_image.source_url or hero_image.license_url) %}
+                <div class="hero-image-credit">
+                  <span>{{ hero_image.caption or "Photo credit" }}</span>
+                  {% if hero_image.source_url %}
+                    <a href="{{ hero_image.source_url }}" target="_blank" rel="noopener noreferrer">Source</a>
+                  {% endif %}
+                  {% if hero_image.license_url %}
+                    <a href="{{ hero_image.license_url }}" target="_blank" rel="noopener noreferrer">License</a>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4">
+    <div class="container">
+      <div class="section-heading d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <p class="eyebrow mb-1">Featured</p>
+          <h2 class="h3 mb-0">注目スポット</h2>
+        </div>
+        <a href="{{ url_for('spots.index') }}" class="link-secondary">一覧を見る</a>
+      </div>
+      <div class="row g-4">
+        {% for spot in featured_spots %}
+          <div class="col-12 col-md-6 col-xl-4">
+            {% include "partials/_spot_card.html" %}
+          </div>
+        {% else %}
+          <div class="col-12">
+            <div class="empty-panel">まだ公開スポットがありません。</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="shortcut-panel">
+            <p class="eyebrow mb-2">Areas</p>
+            <h2 class="h4 mb-3">エリアから探す</h2>
+            <div class="d-flex flex-wrap gap-2">
+              {% for area in areas %}
+                <a class="badge chip chip-link" href="{{ url_for('spots.index', area=area.slug) }}">{{ area.name }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="shortcut-panel">
+            <p class="eyebrow mb-2">Categories</p>
+            <h2 class="h4 mb-3">カテゴリから探す</h2>
+            <div class="d-flex flex-wrap gap-2">
+              {% for category in categories %}
+                <a class="badge chip chip-link" href="{{ url_for('spots.index', category=category.slug) }}">{{ category.name }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

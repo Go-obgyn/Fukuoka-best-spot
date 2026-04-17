@@ -1,0 +1,26 @@
+<section class="filter-panel mb-4">
+  <form class="row g-3 align-items-end" method="get">
+    <div class="col-12 col-md-4">
+      <label for="area" class="form-label">エリア</label>
+      <select class="form-select" id="area" name="area">
+        <option value="">すべて</option>
+        {% for area in areas %}
+          <option value="{{ area.slug }}" {% if selected_area and selected_area.id == area.id %}selected{% endif %}>{{ area.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-md-4">
+      <label for="category" class="form-label">カテゴリ</label>
+      <select class="form-select" id="category" name="category">
+        <option value="">すべて</option>
+        {% for category in categories %}
+          <option value="{{ category.slug }}" {% if selected_category and selected_category.id == category.id %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-md-4 d-flex gap-2">
+      <button class="btn btn-primary flex-grow-1" type="submit">絞り込む</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('spots.index') }}">リセット</a>
+    </div>
+  </form>
+</section>

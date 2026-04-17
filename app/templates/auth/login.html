@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}ログイン | Fukuoka Best Spot{% endblock %}
+
+{% block content %}
+  <section class="py-5">
+    <div class="container">
+      <div class="auth-panel mx-auto">
+        <p class="eyebrow mb-2">Admin</p>
+        <h1 class="h3 mb-3">ログイン</h1>
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control", autocomplete="email") }}
+          </div>
+          <div class="mb-4">
+            {{ form.password.label(class="form-label") }}
+            {{ form.password(class="form-control", autocomplete="current-password") }}
+          </div>
+          {{ form.submit(class="btn btn-primary w-100") }}
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}

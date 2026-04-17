@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}スポット一覧 | 福岡市の観光スポット{% endblock %}
+
+{% block content %}
+  <section class="py-4">
+    <div class="container">
+      <div class="section-heading mb-3">
+        <p class="eyebrow mb-2">Spots</p>
+        <h1 class="h2 mb-2">福岡市の観光スポット</h1>
+        <p class="text-muted mb-0">写真、エリア、カテゴリから気になる場所を見つけられます。</p>
+      </div>
+
+      {% include "partials/_spot_filters.html" %}
+
+      <div class="row g-4">
+        {% for spot in spots %}
+          <div class="col-12 col-md-6 col-xl-4">
+            {% include "partials/_spot_card.html" %}
+          </div>
+        {% else %}
+          <div class="col-12">
+            <div class="empty-panel">
+              条件に合うスポットがありません。フィルタ条件を変更して再度お試しください。
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

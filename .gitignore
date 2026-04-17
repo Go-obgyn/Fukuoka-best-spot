@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+*.pyo
+*.sqlite3
+*.log
+app/uploads/*
+!app/uploads/.gitignore
+instance/
+.coverage
+htmlcov/

@@ -1,0 +1,14 @@
+<footer class="site-footer border-top mt-5 py-4">
+  <div class="container d-flex flex-column flex-lg-row justify-content-between gap-3">
+    <div>
+      <p class="footer-title mb-1">Fukuoka Best Spot</p>
+      <p class="text-muted mb-0">福岡市の街歩きと観光計画を、写真と要点で分かりやすく。</p>
+    </div>
+    <div class="d-flex flex-column flex-sm-row gap-3">
+      <a href="{{ url_for('main.index') }}">Home</a>
+      <a href="{{ url_for('spots.index') }}">Spots</a>
+      <a href="{{ url_for('admin.spot_create') }}">Register</a>
+    </div>
+    <div class="text-muted small">&copy; {{ current_year }} Fukuoka Best Spot</div>
+  </div>
+</footer>
